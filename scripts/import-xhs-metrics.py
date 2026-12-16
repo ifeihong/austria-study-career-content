@@ -193,10 +193,12 @@ def summarize(notes):
         known[k]=sum(v for v in values if v is not None)
         sums[k]=None if missing[k] else known[k]
     ratios={}
-    for k in ('收藏','评论','涨粉'):
+    actions=('点赞','评论','分享','收藏','涨粉')
+    zeros={k:sum(n['metrics'][k]==0 for n in notes) for k in actions}
+    for k in actions:
         den=sums['观看量'];num=sums[k]
         ratios[k+'/观看量']=num/den if den not in (None,0) and num is not None else None
-    return {'count':len(notes),'totals':sums,'knownTotals':known,'missingCounts':missing,'countRatios':ratios,'ratioMeaning':'次数比，非独立用户转化率；观看量/曝光不是本工具的CTR'}
+    return {'count':len(notes),'totals':sums,'knownTotals':known,'missingCounts':missing,'countRatios':ratios,'zeroCounts':zeros,'ratioMeaning':'次数比，非独立用户转化率；观看量/曝光不是本工具的CTR'}
 
 def build_snapshot(input_path, captured_at=None, paid='unknown', producer='unknown', note_map=None):
     path=Path(input_path)

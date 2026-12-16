@@ -34,6 +34,17 @@ def make_xlsx(path, sheets, formula=False, row_start=1):
                 body+=f'<row r="{actual}">{cells}</row>'
             z.writestr(f'xl/worksheets/sheet{i}.xml', f'<worksheet xmlns="{ns}"><sheetData>{body}</sheetData></worksheet>')
 
+class ActionSummaryTest(unittest.TestCase):
+    def test_actions(self):
+        a=dict.fromkeys(metrics.METRICS,0)
+        b=dict(a,观看量=20,点赞=2,分享=1,评论=None)
+        result=metrics.summarize([{'metrics':a},{'metrics':b}])
+        self.assertEqual(result['zeroCounts']['评论'],1)
+        self.assertIsNone(result['countRatios']['评论/观看量'])
+        self.assertEqual(result['countRatios']['点赞/观看量'],.1)
+        self.assertEqual(result['countRatios']['分享/观看量'],.05)
+        self.assertIsNone(metrics.summarize([{'metrics':a}])['countRatios']['分享/观看量'])
+
 class ImportTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
