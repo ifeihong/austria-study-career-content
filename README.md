@@ -24,7 +24,7 @@
 <a id="templates"></a>
 ## 八套实际设计模板
 
-![八套小红书图文模板：温暖陪伴、雾蓝编辑、酒红精排、摄影杂志、艺术画册、轻漫画、问答专题与资料手册](docs/images/templates-eight.jpg)
+[查看八套模板封面](docs/images/templates-eight.jpg)
 
 **8套可运行输入，共48页示例**，每套附匹配图片的发布标题、含适量emoji正文、话题和可编辑源。T1—T3延续用户认可的护理陪伴版、7页完整重设计与护理精排版；T4—T8分别采用摄影杂志、艺术画册、轻漫画、问答专题与资料手册的视觉形式。模板页数为演示。正式图文含封面共 5–9 页。一个具体问题通常用 5 页，分情况比较用 6–7 页，多条件或完整教程用 8–9 页。
 
@@ -39,22 +39,15 @@
 | T7 | **问答专题编辑** | 分层问答与深浅双栏对照 | [输入](assets/templates/t7.json) · [5页](docs/images/template-t7.jpg) |
 | T8 | **实用资料手册** | 资料表、来源核查顺序、填写示例与任务清单 | [输入](assets/templates/t8.json) · [5页](docs/images/template-t8.jpg) |
 
-![T1–T8 小红书图文内页预览](docs/images/templates-details.jpg)
+![八套小红书图文模板的第 2 页预览，含新版 T4–T8](docs/images/templates-details.jpg)
 
 模板的区别来自构图、图片角色、文字节奏与页面组件。摄影杂志用大幅照片和细节观察；艺术画册使用独立水彩画面；轻漫画通过场景和交替对话推进；问答版强调答案与解释；资料手册提供可回用的字段和表格。T7/T8可以以文字与原生图解为主。
 
-T7/T8原版没有场景配图是有意安排，另提供[问答带图版](docs/images/template-t7-illustrated.jpg)和[手册带图版](docs/images/template-t8-illustrated.jpg)两个完整变体，共8页，保留原版内页。是否配图按本篇的解释与场景任务选择，避免长期只有文字，也不为凑图塞无关风景。
+T7/T8原版没有场景配图是有意安排，另提供[问答带图版](docs/images/template-t7-illustrated.jpg)和[手册带图版](docs/images/template-t8-illustrated.jpg)两个完整变体，共10页，保留原版内页。是否配图按本篇的解释与场景任务选择，避免长期只有文字，也不为凑图塞无关风景。
 
 新补充四张独立艺术/漫画画面；同套多图使用不同场景，保持色调和必要的人物特征。全部生成场景不作客户、学校、医院、房源、合作或文化史证明。[模板选用与精排](references/selected-templates.md) · [素材说明与提示词](assets/templates/PROMPTS.md)
 
-<details>
-<summary>查看轻漫画完整五页与原有题材样稿</summary>
-
-![轻漫画情境模板完整五页：情境封面、对话拆解、说明阅读、实用收束](docs/images/template-t6.jpg)
-
 原有[生活文化、护理准备、家庭预算三套题材样稿](assets/editorial/README.md)继续保留，共12页；它们展示不同题材，独立于八套视觉模板。旧五类基础输入仅作兼容和技术回归，不是正式图文默认的视觉完成度。
-
-</details>
 
 <a id="directions"></a>
 ## 八个信息方向，决定内容怎样讲清楚
