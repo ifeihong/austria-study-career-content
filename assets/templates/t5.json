@@ -27,7 +27,7 @@
       ],
       "subtitle": "认识文化，可以从一个具体而细小的问题开始。",
       "image": "media/art-cafe.png",
-      "imageHeight": 510,
+      "imageHeight": 655,
       "eyebrow": "文化观察 / 物件与日常"
     },
     {
@@ -46,7 +46,7 @@
       ],
       "subtitle": "把观察与文化判断分开，表达会更清楚。",
       "image": "media/art-reading.png",
-      "imageHeight": 430,
+      "imageHeight": 510,
       "eyebrow": "文化观察 / 物件与日常"
     },
     {
@@ -68,8 +68,34 @@
         }
       ],
       "subtitle": "来源、解释与当下实践，分别查清。",
-      "note": "艺术场景提供观察线索，不作为真实地点或文化史证据。",
-      "eyebrow": "文化观察 / 物件与日常"
+      "note": "先写下亲眼看见的细节，再查展签或馆藏说明，核对年代和来历。",
+      "eyebrow": "文化观察 / 物件与日常",
+      "spots": [
+        "leaf"
+      ]
+    },
+    {
+      "id": "example",
+      "layout": "bands",
+      "title": "试着给一把椅子\n写一张展签",
+      "eyebrow": "文化观察 / 物件与日常",
+      "items": [
+        {
+          "heading": "看轮廓",
+          "text": "沿着椅背看下去，弧线在哪里收住？用手指在空中描一遍，比写下「很优雅」更具体。"
+        },
+        {
+          "heading": "找痕迹",
+          "text": "扶手边缘比椅背更亮。那是木材的光泽，还是长年触摸留下的痕迹？先保留疑问。"
+        },
+        {
+          "heading": "写展签",
+          "text": "「靠窗的木椅，椅背弯成一道浅弧。午后的光落在扶手上，照亮了最光滑的地方。」"
+        }
+      ],
+      "spots": [
+        "chair"
+      ]
     },
     {
       "id": "questions",
@@ -94,7 +120,13 @@
         }
       ],
       "subtitle": "让好奇心变具体，也让解释有依据。",
-      "eyebrow": "文化观察 / 物件与日常"
+      "eyebrow": "文化观察 / 物件与日常",
+      "spots": [
+        "chair",
+        "window",
+        "book",
+        "pen"
+      ]
     }
   ]
 }

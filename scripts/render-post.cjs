@@ -4,6 +4,7 @@ const path=require('node:path');
 const crypto=require('node:crypto');
 const history=require('./content-history.cjs');
 const {assertNodeVersion}=require('./check-env.cjs');
+const {spot}=require('./spot-art.cjs');
 const templates=require('./visual-templates.cjs');
 const STYLES=['S1','S2','S3','S4','S5','S6','S7','S8'];
 const EDITORIAL_LAYOUTS=['poster','feature','cards','worksheet','journey','bands','metric-panels','service-grid','step-grid','feature-aside','qa','dialogue'];
@@ -50,9 +51,13 @@ function validatePost(input){
  const ids=new Set();
  for(const p of post.pages){
   need(p&&typeof p==='object'&&!Array.isArray(p),'Each page must be an object');
-  keys(p,['id','title','layout','style','subtitle','eyebrow','note','imageLabel','image','imageFit','imageHeight','imageFocus','imageRole','imageReuseReason','items','columns','rows'],'page');
+  keys(p,['id','title','layout','style','subtitle','eyebrow','note','imageLabel','image','imageFit','imageHeight','imageFocus','imageRole','imageReuseReason','spots','items','columns','rows'],'page');
   need(typeof p.id==='string'&&/^[a-z0-9][a-z0-9-]{0,48}$/.test(p.id),'Invalid page ID');
   need(!ids.has(p.id),'Duplicate page ID');ids.add(p.id);
+  if(p.spots!==undefined){
+   need(Array.isArray(p.spots)&&p.spots.length>0&&['T4','T5','T6','T7','T8'].includes(post.template)&&(p.spots.length===1||(p.layout==='cards'&&p.spots.length===p.items?.length)),'Use one header spot or one per card');
+   p.spots.forEach(name=>{text(name,'spot',true);spot(name);});
+  }
   text(p.title,'page title',true);p.layout??='checklist';need(LAYOUTS.includes(p.layout),'Unknown page layout');
   if(EDITORIAL_LAYOUTS.includes(p.layout))need(post.design==='editorial','Editorial layout requires editorial design');
   if(['bands','metric-panels','service-grid','step-grid','feature-aside','qa','dialogue'].includes(p.layout))need(post.template,'Curated layout requires a template');
@@ -142,10 +147,10 @@ function pageHtml(post,p,index,asset){
  const style=p.style||post.style;const theme=Object.entries(post.theme).map(([k,v])=>'--'+({background:'bg',ink:'ink',accent:'accent'}[k])+':'+v).join(';');
  const framing=[p.imageHeight!==undefined?'height:'+p.imageHeight+'px':'',p.imageFit?'object-fit:'+p.imageFit:'',p.imageFocus?'object-position:'+p.imageFocus.x+'% '+p.imageFocus.y+'%':''].filter(Boolean).join(';');
  const media=asset?`<figure class="media"><img alt="${esc(p.imageLabel||'主题素材')}" style="${framing}" src="${asset.data}">${p.imageLabel?'<figcaption '+label('imageLabel')+'>'+esc(p.imageLabel)+'</figcaption>':''}</figure>`:'';
- const items=p.items.map((item,i)=>`<div class="item">${['steps','journey','step-grid'].includes(p.layout)?'<span class="number">'+String(i+1).padStart(2,'0')+'</span>':''}<h2 ${label('items.'+i+'.heading')}>${esc(item.heading)}</h2>${item.value!==undefined?'<div class="metric"><span '+label('items.'+i+'.value')+'>'+esc(item.value)+'</span>'+ (item.unit?'<small '+label('items.'+i+'.unit')+'>'+esc(item.unit)+'</small>':'')+'</div>':''}${item.text?'<p '+label('items.'+i+'.text')+'>'+esc(item.text)+'</p>':''}</div>`).join('');
+ const items=p.items.map((item,i)=>`<div class="item">${p.spots?.length>1?spot(p.spots[i]):''}${['steps','journey','step-grid'].includes(p.layout)?'<span class="number">'+String(i+1).padStart(2,'0')+'</span>':''}<h2 ${label('items.'+i+'.heading')}>${esc(item.heading)}</h2>${item.value!==undefined?'<div class="metric"><span '+label('items.'+i+'.value')+'>'+esc(item.value)+'</span>'+ (item.unit?'<small '+label('items.'+i+'.unit')+'>'+esc(item.unit)+'</small>':'')+'</div>':''}${item.text?'<p '+label('items.'+i+'.text')+'>'+esc(item.text)+'</p>':''}</div>`).join('');
  const table=['table','worksheet'].includes(p.layout)?`<table><thead><tr>${p.columns.map((c,i)=>'<th '+label('columns.'+i)+'>'+esc(c)+'</th>').join('')}</tr></thead><tbody>${p.rows.map((row,i)=>'<tr>'+row.map((c,j)=>'<td '+label('rows.'+i+'.'+j)+'>'+esc(c)+'</td>').join('')+'</tr>').join('')}</tbody></table>`:'';
  const templateClass=post.template?((post.template==='T1'&&!['bands','metric-panels','service-grid','step-grid','feature-aside','qa','dialogue'].includes(p.layout)?'':'curated ')+'template-'+post.template):'';
- return `<article class="page style-${style} ${post.design==='editorial'?'editorial':''} ${templateClass} ${p.layout} ${asset?'has-image':''}" id="page-${p.id}" style="${theme}"><header><div class="eyebrow" ${label('eyebrow')}>${esc(p.eyebrow||post.brand)}</div><h1 ${label('title')} class="${p.layout==='cover'?'cover-title':''}">${esc(p.title)}</h1>${p.subtitle?'<p class="subtitle" '+label('subtitle')+'>'+esc(p.subtitle)+'</p>':''}</header><section class="body" data-check-overflow>${media}${table}${p.items.length?'<div class="items">'+items+'</div>':''}${p.note?'<div class="note" '+label('note')+'>'+esc(p.note)+'</div>':''}</section><footer class="foot"><span ${label('brand')}>${esc(post.brand)}</span><span>${String(index+1).padStart(2,'0')} / ${String(post.pages.length).padStart(2,'0')}</span></footer></article>`;
+ return `<article class="page style-${style} ${index>0&&/^T[4-8]$/.test(post.template)?'inner leaf-'+index:''} ${post.design==='editorial'?'editorial':''} ${templateClass} ${p.layout} ${asset?'has-image':''}" id="page-${p.id}" style="${theme}"><header><div class="eyebrow" ${label('eyebrow')}>${esc(p.eyebrow||post.brand)}</div>${p.spots?.length===1?spot(p.spots[0]):''}<h1 ${label('title')} class="${p.layout==='cover'?'cover-title':''}">${esc(p.title)}</h1>${p.subtitle?'<p class="subtitle" '+label('subtitle')+'>'+esc(p.subtitle)+'</p>':''}</header><section class="body" data-check-overflow>${media}${table}${p.items.length?'<div class="items">'+items+'</div>':''}${p.note?'<div class="note" '+label('note')+'>'+esc(p.note)+'</div>':''}</section><footer class="foot"><span ${label('brand')}>${esc(post.brand)}</span><span>${String(index+1).padStart(2,'0')} / ${String(post.pages.length).padStart(2,'0')}</span></footer></article>`;
 }
 function expectedText(post){
  const entries={};
