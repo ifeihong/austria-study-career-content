@@ -12,6 +12,7 @@ description: 为“奥地利求学就业桔”创作和审核奥地利美好生�
 - 定时制作遵循[本地自动验收与续做](references/scheduled-production.md)。Agent 自行核验、返修、复检并归档，继续消化当天剩余配额。
 
 - 每次使用先读 [品牌标准](references/brand-standard.md)。这是品牌定位、受众、语气与栏目依据。
+- 正文要让读者读完图片后还有收获。按主题补充背景、具体场景、例句、判断条件或练习方法。审稿时对照成图，找出正文提供的新增信息。短主题写够即可。
 - 每套小红书图文必须分别提供匹配实际图片的推荐标题、含适量 emoji 的正文及相关话题/tag；按 [发布字段规范](references/xiaohongshu-publish-fields.md) 核对普通图文的保守预算和当前平台界面，不能用通用文案配不同组图。用户要求纯文字或专项内容需克制时遵循其范围。
 - 生成小红书图文时，读 [小红书完整制作指南](references/xiaohongshu-production.md)，默认完成独立图片与发布文案；明确只要文案或提案时按指定范围交付。
 - 正式图文设计先读 [视觉制作与验收](references/visual-production.md)，再按 [风格库](references/xiaohongshu-styles.md) 选整套版式与逐页媒介。用户未指定时，由 Agent 根据页面任务、素材与证据自主选择 AI 照片感、有授权的实拍、艺术插画、卡通、图解或原始资料。同一套图文默认从封面到末页统一画布底色，页面区分通过插画、版式与局部强调色完成。优先参考 [八套设计模板](assets/templates/README.md) 与适合题材的 [V10完整样稿](assets/editorial/README.md)，加入真正服务内容的配图与图解；旧基础文字示例仅作技术回归，不自动当作发布成品。
