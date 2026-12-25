@@ -20,6 +20,21 @@ function checkReview(post, review) {
   if (review?.visualComparison !== '通过' || !review.comparisonNote?.trim()) {
     throw new Error('须记录封面、代表内页与近期成品的并排对照');
   }
+  const contrast = review.crossPost;
+  const detail = value => typeof value === 'string' && value.trim().length >= 8;
+  const keys = ['cover', 'interior', 'imageTextBalance'];
+  if (!detail(contrast?.reference) ||
+      keys.filter(key => detail(contrast[key])).length < 2) {
+    throw new Error('跨篇对照须指明实际参照成图，并说明至少两类可见差异');
+  }
+  const additions = review.contentAdditions;
+  if (!Array.isArray(additions) || additions.length < 2 ||
+      additions.some(entry => !post.pages.some(page => page.id === entry.pageId) ||
+        !detail(entry.newInformation) || !detail(entry.readerUse)) ||
+      new Set(additions.map(entry => entry.pageId)).size < 2 ||
+      new Set(additions.map(entry => entry.newInformation.trim())).size < 2) {
+    throw new Error('须在两张不同页面记录具体新增信息及读者用法');
+  }
   const pages = review.pages;
   if (!Array.isArray(pages) || pages.length !== post.pages.length ||
       post.pages.some((page, i) => pages[i]?.id !== page.id ||
